@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steampunk Drones Assembly Guide | SpriteStash</title>
+<style>
+body{margin:0;background:#101a21;color:#efdfc5;font:17px/1.55 system-ui}
+main{max-width:990px;margin:auto;padding:25px}a{color:#e3ad6a}img{width:100%;height:auto}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #695b50;padding:.5em}
+code{color:#a7c6c9}h2{margin-top:2.4em}
+</style>
+<main>
+<h1>Steampunk Drones Assembly Guide</h1>
+<p>SpriteStash</p>
+<p>Open the offline workshop and detailed coordinate manifest from your extracted download.</p>
+<img src="assets/steampunk-drones/04-assembly.png" alt="The Burst Drone hull, barrel and bearing shown in draw order">
+<h2>Assemble the weapon and hull</h2>
+<ol>
+<li>Use original texture pixels with the origin at the top-left. Place the hull by its <code>motor</code> pivot. Place lift attachments relative to the hull.</li>
+<li>Create a weapon pivot at the registered root. Rotate the barrel around that pivot and translate it back along its local X axis when it recoils.</li>
+<li>Draw the front bearing over the barrel root. It shares the aim rotation and stays at the pivot during recoil.</li>
+<li>To change condition, replace the hull and bearing only. Apply the variant translation and X/Y scale in original artwork space before applying the part's pivot and scale.</li>
+</ol>
+<p>For muzzle point <code>p</code>, barrel pivot <code>b</code>, barrel scale <code>s</code>, recoil distance <code>r</code>, aim <code>a</code>, and overall drone scale <code>d</code>, compute <code>muzzle = weaponRoot + d × rotate(a, (p − b) × s − (r, 0))</code>. With a Y-up engine, convert the Y coordinate and angle convention consistently. A trim at <code>(left, top)</code> must subtract that offset from both pivots and sockets.</p>
+<table><thead><tr><th>Drone</th><th>Muzzle px</th><th>Lift and attack</th></tr></thead><tbody>
+<tr><td>Torch Drone</td><td>(2048, 369)</td><td>Anchor both thrust flames inside their hull sockets. Use the repeating 3×2 pressure-flame atlas for the emitted ribbon. The muzzle warms for 350 ms and emits for 1.6 s in the workshop.</td></tr>
+<tr><td>Burst Drone</td><td>(1950, 380)</td><td>Place the rotor at the hull's (788, 100) mount and project its rotating Y axis by 0.18. The burst uses muzzle events at 200, 320 and 440 ms per attack cycle.</td></tr>
+<tr><td>Sniper Drone</td><td>(2070, 349)</td><td>Place both rotors using the fan sockets, matching the workshop's blade mask and front-rim overlay. The workshop aims, holds its aim briefly, and fires at 1.05 s.</td></tr>
+<tr><td>Rocket Drone</td><td>(1880, 378)</td><td>Place all three thrust flames at the documented openings. The demo launches rockets at 550 ms and 1 s. The atlas separates rocket, exhaust and impact cells.</td></tr>
+</tbody></table>
+<p>The workshop's Torch Drone and Rocket Drone renderers use hull openings with clipped thrust flames. The auxiliary nozzle-front drafts are outside the final renderer. The Sniper Drone uses <code>fan-front.png</code> for the rim. For an exact rotor clip, exhaust mask or flame-root crossfade, see <code>attacks-v1/assembly.js</code>.</p>
+<h2>Animate flight and damage</h2>
+<img src="assets/steampunk-drones/03-damage-states.png" alt="All four drones in intact, worn and critical states">
+<p>Keep the lift active for intact, worn and critical flight. Increase thrust or rotor rate as the hull leans during movement. Use worn art at 50% health and wreck art at 10% and during the zero-health fall. After hull or barrel contact with the floor, play the four baked impact PNGs once over 0.85 s. Fade the wreck out before the impact sequence ends. The bottom contact helper and all preview constants are included in the workshop.</p>
+<p>Read atlas rectangles left to right, then top to bottom. The manifest records the original browser sampling rectangles. For the baked explosion, use the standalone RGBA frames in numeric order. At its demo scale, the ground impact reaches 600 px wide, or 680 px for Rocket Drone, on the 1100 px scene.</p>
+<h2>Use another engine</h2>
+<p>Import the PNGs at their original dimensions. Create a drone root, separate hull and weapon pivots, and child nodes for lift effects. Slice the atlases using the manifest and set filtering for your project. Rebuild one model first. Compare neutral aim, recoil, the worn hull swap and the final strike with the workshop, then tune movement, attack and damage through your own game logic.</p>
+<h2>Review the native scene</h2>
+<p>In Unity, import the package and open an SC_*DroneSequence scene. Press Play to view its one-shot showcase. Open an editable drone prefab to inspect WeaponPivot, BarrelAndMuzzle and Muzzle.</p>
+<p>In Unreal, open the project with Paper2D. Open L_SteampunkDronesOverview to inspect the parts, L_DroneAssemblyGuide for setup, or an L_*DroneSequence map to view playback.</p>
+<p>Both showcases follow the source workshop for eleven seconds. Use the editable rig and source texture manifest for interactive game logic.</p>
+</main></html>
+
