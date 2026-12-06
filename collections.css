@@ -1,0 +1,72 @@
+.wolves-hero-art {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.28fr) minmax(0,1fr);
+  gap:clamp(.25rem, 1vw, .8rem);
+  align-items:end;
+}
+.wolves-hero-art img {
+  display:block;
+  width:100%;
+  height:auto;
+  image-rendering:auto;
+}
+.project-grid .portfolio-art-card {
+  grid-template-columns:minmax(0, 2.35fr) minmax(15rem, 1fr);
+  min-height:0;
+}
+.portfolio-art-card .project-copy { padding:clamp(1.25rem, 2.5vw, 2.5rem); }
+.portfolio-art-card .project-copy h3 { font-size:clamp(1.8rem, 3.25vw, 3rem); }
+.portfolio-new-cover {
+  display:grid;
+  align-content:center;
+  gap:clamp(.3rem, 1vw, .9rem);
+  padding:clamp(.65rem, 1.7vw, 1.5rem);
+  background:#0a2230;
+}
+.portfolio-new-cover img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  image-rendering:auto;
+}
+.wolf-card-art {
+  aspect-ratio:1.7;
+  grid-template-columns:repeat(6, minmax(0, 1fr));
+  grid-template-rows:repeat(2, minmax(0, 1fr));
+}
+.wolf-card-art img { grid-column:span 2; transform:scale(.9); }
+.wolf-card-art img:nth-child(2) { transform:none; }
+.wolf-card-art img:nth-child(4) { grid-column:2 / span 2; transform:scale(.92); }
+.wolf-card-art img:nth-child(5) { grid-column:4 / span 2; transform:scale(.76); }
+.drone-card-art {
+  aspect-ratio:1.75;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  grid-template-rows:repeat(2, minmax(0, 1fr));
+}
+@media (max-width:820px) {
+  .project-grid .portfolio-art-card { grid-template-columns:minmax(0, 1fr); }
+}
+.wolves-page .wolf-showcase { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(1.5rem,4vw,3rem); align-items:center; }
+.wolves-page .wolf-preview { width:100%; margin:0; }
+.wolf-stage { display:grid; place-items:center; min-height:245px; padding:.8rem; }
+.wolf-stage img, .wolf-stage canvas { display:block; width:min(100%,520px); height:auto; image-rendering:pixelated; }
+.wolf-stage [hidden] { display:none; }
+.wolf-controls { display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:start; padding:0 1rem 1rem; }
+.wolf-controls .preview-controls { padding:0; justify-content:flex-start; align-content:start; }
+.wolf-controls button { min-height:44px; }
+.direction-pad { display:grid; grid-template-columns:repeat(3,48px); grid-template-rows:repeat(3,44px); gap:4px; }
+.direction-pad button { border:1px solid var(--line); color:var(--ink,#f3eddf); background:var(--panel); padding:0; cursor:pointer; }
+.direction-pad button[aria-pressed=true] { background:#91d9cc; color:#071923; border-color:transparent; }
+.wolf-controls button:focus-visible, #wolf-pause:focus-visible { outline:2px solid #91d9cc; outline-offset:2px; }
+.wolves-page .static-roster .monster-stage { align-items:end; padding-inline:0; }
+.wolves-page .static-roster .monster-stage img { max-height:var(--art-height,100%); image-rendering:auto; }
+.drones-page .drone-intro { max-width:100%; margin-bottom:0; padding-bottom:clamp(1rem,3vw,2rem); text-align:center; }
+.drones-page .drone-intro h1 { margin-inline:auto; }
+.drone-loop:first-child h2 { margin-block-end:.75rem; }
+.drone-stack { max-width:760px; display:grid; gap:1.4rem; margin-inline:auto; }
+.drone-loop { text-align:center; border-bottom:1px solid var(--line); }
+.drone-loop h2 { margin-block-start:.75rem; }
+.drone-loop img { display:block; width:100%; max-width:640px; height:auto; margin-inline:auto; }
+@media (max-width:820px) { .wolves-page .wolf-showcase { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:425px) { .wolf-controls { grid-template-columns:1fr; } .direction-pad { justify-self:center; } }

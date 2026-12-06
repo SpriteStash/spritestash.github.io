@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isometric Wolves | Sprite Stash</title>
+  <meta name="description" content="Explore five isometric wolves and try the Alpha Wolf in eight directions.">
+  <link rel="canonical" href="https://spritestash.github.io/isometric-wolves.html">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="bestiary.css?v=4">
+  <link rel="stylesheet" href="collections.css">
+  <script src="isometric-wolves.js?v=alpha-5" defer></script>
+</head>
+<body class="single-preview-page wolves-page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="assets/spritestash-logo.png" alt=""><span>Sprite Stash</span></a>
+    <nav aria-label="Main navigation"><a href="#black-wolf">Preview</a><a href="#artwork">Artwork</a><a href="index.html#work">Portfolio</a></nav>
+  </header>
+  <main id="content">
+    <section class="pack-intro pack-showcase wolf-showcase" aria-labelledby="pack-title">
+      <div class="pack-summary">
+        <p class="eyebrow">Sprite Stash / Dark Fantasy Bestiary</p>
+        <h1 id="pack-title">Isometric Wolves</h1>
+        <p class="lead">Five wolves in eight directions, from the smallest pup to the silver-coated Alpha.</p>
+      </div>
+      <div class="warrior-preview wolf-preview" id="alpha-wolf" aria-labelledby="wolf-title">
+        <div class="warrior-heading"><h2 id="wolf-title">Alpha Wolf</h2></div>
+        <div class="wolf-stage">
+          <img id="wolf-poster" src="assets/isometric-wolves/alpha/poster.png" alt="Alpha Wolf facing southeast.">
+          <canvas id="wolf-canvas" role="img" aria-label="Alpha Wolf animation" data-playback="assets/isometric-wolves/alpha/playback.json?v=4" hidden></canvas>
+        </div>
+        <div class="wolf-controls">
+          <div class="preview-controls" role="group" aria-label="Movement">
+            <button type="button" data-action="Idle" aria-pressed="true" disabled>Idle</button>
+            <button type="button" data-action="Walk" aria-pressed="false" disabled>Walk</button>
+            <button type="button" data-action="Running" aria-pressed="false" disabled>Running</button>
+            <button type="button" data-action="Howl" aria-pressed="false" disabled>Spectral Howl</button>
+            <button type="button" data-action="Attack2" aria-pressed="false" disabled>Spectral Dash &amp; Bite</button>
+            <button type="button" data-action="Hurt" aria-pressed="false" disabled>Hurt</button>
+            <button type="button" data-action="Death" aria-pressed="false" disabled>Death</button>
+            <button type="button" data-action="Decomposition" aria-pressed="false" disabled>Decomposition</button>
+          </div>
+          <div class="direction-pad" role="group" aria-label="Direction">
+            <button type="button" data-direction="NW" aria-label="Northwest (NW)" aria-pressed="false" disabled>NW</button>
+            <button type="button" data-direction="N" aria-label="North (N)" aria-pressed="false" disabled>N</button>
+            <button type="button" data-direction="NE" aria-label="Northeast (NE)" aria-pressed="false" disabled>NE</button>
+            <button type="button" data-direction="W" aria-label="West (W)" aria-pressed="false" disabled>W</button>
+            <span aria-hidden="true"></span>
+            <button type="button" data-direction="E" aria-label="East (E)" aria-pressed="false" disabled>E</button>
+            <button type="button" data-direction="SW" aria-label="Southwest (SW)" aria-pressed="false" disabled>SW</button>
+            <button type="button" data-direction="S" aria-label="South (S)" aria-pressed="false" disabled>S</button>
+            <button type="button" data-direction="SE" aria-label="Southeast (SE)" aria-pressed="true" disabled>SE</button>
+          </div>
+        </div>
+        <div class="playback-controls"><p class="media-note" id="wolf-status" role="status">Idle · SE</p><button id="wolf-pause" type="button" aria-pressed="false" disabled>Pause</button></div>
+      </div>
+    </section>
+    <section class="pack-section" id="artwork" aria-labelledby="artwork-title">
+      <div class="section-heading"><h2 id="artwork-title">Meet the pack.</h2></div>
+      <div class="monster-grid static-roster">
+        <article class="monster" style="--art-height:85%"><div class="monster-stage"><img src="assets/isometric-wolves/cave-wolf.webp" alt="Cave Wolf original artwork." loading="lazy" decoding="async"></div><div class="monster-copy"><h3>Cave Wolf</h3></div></article>
+        <article class="monster" style="--art-height:74%"><div class="monster-stage"><img src="assets/isometric-wolves/young-wolf.webp" alt="Young Wolf original artwork." loading="lazy" decoding="async"></div><div class="monster-copy"><h3>Young Wolf</h3></div></article>
+        <article class="monster" style="--art-height:58%"><div class="monster-stage"><img src="assets/isometric-wolves/baby-wolf.webp" alt="Baby Wolf original artwork." loading="lazy" decoding="async"></div><div class="monster-copy"><h3>Baby Wolf</h3></div></article>
+        <article class="monster"><div class="monster-stage"><img src="assets/isometric-wolves/black-wolf.webp" alt="Black Wolf original artwork." loading="lazy" decoding="async"></div><div class="monster-copy"><h3>Black Wolf</h3></div></article>
+      </div>
+    </section>
+    <section class="pack-section" id="availability" aria-labelledby="availability-title">
+      <div class="release-update">
+        <p class="eyebrow">Explore the collection</p>
+        <h2 id="availability-title">Bring the pack to your game.</h2>
+        <div class="pack-actions">
+          <a class="button" href="https://itch.io/s/230731/isometric-wolves-complete-5-wolf-bundle">Get the 5-wolf bundle on itch.io</a>
+          <a class="text-link" href="https://www.fab.com/sellers/SpriteStash">Browse Fab</a>
+          <a class="text-link" href="https://assetstore.unity.com/publishers/115973">Browse Unity Asset Store</a>
+          <a class="text-link" href="https://www.instagram.com/spritestash/" target="_blank" rel="noopener noreferrer">Follow @spritestash</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span>© 2026 Sprite Stash</span><a href="index.html">Explore the portfolio</a></footer>
+</body>
+</html>
