@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steampunk Monowheel Robots — Setup Guide</title>
+<style>body{margin:0;background:#0a2230;color:#f3eddf;font:17px/1.55 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:36px 22px}h1,h2{color:#91d9cc}a{color:#ff736b}code{color:inherit;background:#183545;padding:2px 4px;border-radius:3px}img{max-width:100%}ul{padding-left:24px}</style>
+</head>
+<body><main>
+<h1>Steampunk Monowheel Robots</h1>
+<p>SpriteStash modular 2D sprites — setup and assembly guide.</p>
+<h2>Included models</h2>
+<ul><li>MW-01 Ironwheel</li><li>MW-02 Rivet</li><li>MW-03 Claw</li><li>MW-04 Beacon</li></ul>
+<h2>Unity</h2>
+<p>Import the Unity package. Open <code>Assets/SpriteStash/SteampunkMonowheelRobots/Scenes/SC_MonowheelMotion</code> and press Play. Open <code>SC_ModularAssembly</code> for the four editable prefab instances. <code>SC_EffectGallery</code> plays each effect. The prefabs use a local wheel center, independent <code>RailPivot</code> and <code>BarrelPivot</code>, a <code>Recoil</code> node, and registered nozzle and muzzle points. Toggle the front and profile head sprites when turning. The demonstration uses 100 pixels per Unity unit.</p>
+<h2>Unreal Engine</h2>
+<p>Extract the Unreal ZIP and open the .uproject. The Paper2D project includes <code>L_ModularAssembly</code>, <code>L_MonowheelMotion</code>, and <code>L_EffectGallery</code> under Maps. The native guide is in <code>Documentation/L_AssemblyGuide</code>. The editable assembly uses X/Z coordinates and the same independent rail, barrel, recoil, and socket hierarchy. The reference uses one authored scene pixel per Unreal unit; scale the overall rig to suit your game.</p>
+<h2>PNG and atlas files</h2>
+<p>Extract the art archive and open <code>Demo/index.html</code>. Seven modes show the assembled robots, rolling and turning, acceleration, jump and thrust, barrel rotation, fire, and the exploded parts. Each model includes six mechanical PNGs, flame and shot atlases, and a registration.json file.</p>
+<p>Use the recorded texture coordinates from the top-left, with positive Y downward. Convert the Y axis and planar rotation when the engine uses a different convention. Position the head, wheel, motor, barrel and rail by their registered pivots. Parent the nozzle to the rail. Put the muzzle on the recoil node and emit the pulse into scene space at launch. Drive, boost and jump flame sequences run at 12, 18 and 24 fps; pulse at 16 fps; three flash frames span 170 ms.</p>
+<p>The composed native motion cycles run at 24 fps and demonstrate the motion and effects. The editable parts and individual effects are available for custom behavior, collision and timing.</p>
+<h2>Support</h2>
+<p>Contact SpriteStash@proton.me.</p>
+</main></body></html>
