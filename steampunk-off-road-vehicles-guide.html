@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steampunk Off-Road Vehicles | Sprite Stash Setup Guide</title>
+  <meta name="description" content="Install and preview the Sprite Stash Steampunk Off-Road Vehicles in Unity and Unreal Engine, or assemble a vehicle from the PNG edition.">
+  <style>
+    :root { color-scheme: dark; background: #142531; color: #f3eddf; font: 1rem/1.65 system-ui, sans-serif; }
+    body { margin: 0; }
+    main { box-sizing: border-box; max-width: 51rem; margin: auto; padding: clamp(1.25rem, 5vw, 3rem); }
+    header { padding-bottom: 1.5rem; border-bottom: 1px solid #f8ba72; }
+    h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.12; margin: .4rem 0 1rem; }
+    h2 { color: #f8ba72; margin: 2rem 0 .5rem; }
+    .brand { color: #f8ba72; font-weight: 700; }
+    nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; margin-top: 1.25rem; }
+    a { color: #f8ba72; }
+    a:focus-visible { outline: 2px solid #f3eddf; outline-offset: 4px; }
+    code { padding: .1em .25em; border-radius: .25em; background: #0a2230; overflow-wrap: anywhere; }
+    li { margin-bottom: .45rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">Sprite Stash</div>
+      <h1>Steampunk Off-Road Vehicles</h1>
+      <p>Setup guide for the four modular 2D vehicles. Military 03 uses cyan turret effects and Military 04 uses amber turret effects. Utility 05 and Expedition 06 share the driving actions.</p>
+      <nav aria-label="Choose a format">
+        <a href="#png">PNG edition</a>
+        <a href="#unity">Unity</a>
+        <a href="#unreal">Unreal Engine</a>
+      </nav>
+    </header>
+    <section id="png">
+      <h2>PNG edition</h2>
+      <ol>
+        <li>Extract the download and open the model’s <code>Preview.html</code> in a browser.</li>
+        <li>Use the buyer’s assembly guide and model registration for layer order, offsets, pivots and dimensions.</li>
+        <li>Place the wheels and body using the recorded offsets. Keep the vehicle’s reference position fixed while placing the remaining layers.</li>
+      </ol>
+    </section>
+    <section id="unity">
+      <h2>Unity</h2>
+      <ol>
+        <li>Import the <code>.unitypackage</code> into a Built-in Render Pipeline project.</li>
+        <li>In <code>Assets/SpriteStash/SteampunkOffRoadVehicles</code>, open <code>Scenes/SC_VehicleShowcase</code>. Press Play and select an action.</li>
+        <li>Place a vehicle prefab in your scene to use its assembled animations. Use the component PNGs and model registration to build a custom setup.</li>
+      </ol>
+      <p>Tested on Unity 6000.0.85f2 for Windows.</p>
+    </section>
+    <section id="unreal">
+      <h2>Unreal Engine</h2>
+      <ol>
+        <li>Extract the project and open the supplied <code>.uproject</code>. Paper 2D is enabled in the project.</li>
+        <li>Open <code>Maps/L_Idle</code> for the starting view, <code>Maps/L_TurretFire</code> for the two military vehicles, and <code>Documentation/L_AssemblyGuide</code> for the in-editor guide.</li>
+        <li>Drag a flipbook into a level to preview an action. The downloadable documentation explains the assembly workflow.</li>
+      </ol>
+      <p>Tested on Unreal Engine 5.8.3 for Windows.</p>
+    </section>
+  </main>
+</body>
+</html>
